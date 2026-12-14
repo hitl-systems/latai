@@ -18,8 +18,8 @@ Get the archive for your platform from [Releases](https://github.com/hitl-system
 
 | Platform | Archive |
 |---|---|
-| Linux x86_64 (glibc) | `latai-<version>-x86_64-unknown-linux-gnu.tar.gz` |
-| Linux arm64 (glibc) | `latai-<version>-aarch64-unknown-linux-gnu.tar.gz` |
+| Linux x86_64 (glibc 2.39 or newer, for example Ubuntu 24.04) | `latai-<version>-x86_64-unknown-linux-gnu.tar.gz` |
+| Linux arm64 (glibc 2.39 or newer, for example Ubuntu 24.04) | `latai-<version>-aarch64-unknown-linux-gnu.tar.gz` |
 | macOS arm64 (Apple silicon) | `latai-<version>-aarch64-apple-darwin.tar.gz` |
 
 Check the download against `sha256.sum` from the same release:
