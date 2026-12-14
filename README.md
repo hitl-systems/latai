@@ -8,8 +8,8 @@ This repository holds the releases. The runtime is closed source and ships as a 
 
 ## Status
 
-`0.2.0` is a pre-release. The archives are **not code signed**, so macOS and Windows warn when you
-first run them. No model is included, and no pack key is built in yet: you add the public key of
+`0.2.0` is a pre-release for Linux and macOS. Windows builds are not available yet. The archives
+are **not code signed**, so macOS warns when you first run them. No model is included, and no pack key is built in yet: you add the public key of
 whoever made your pack (see [Trust a pack key](#trust-a-pack-key)).
 
 ## Download
@@ -21,8 +21,6 @@ Get the archive for your platform from [Releases](https://github.com/hitl-system
 | Linux x86_64 (glibc) | `latai-<version>-x86_64-unknown-linux-gnu.tar.gz` |
 | Linux arm64 (glibc) | `latai-<version>-aarch64-unknown-linux-gnu.tar.gz` |
 | macOS arm64 (Apple silicon) | `latai-<version>-aarch64-apple-darwin.tar.gz` |
-| Windows x86_64 | `latai-<version>-x86_64-pc-windows-msvc.zip` |
-| Windows arm64 | `latai-<version>-aarch64-pc-windows-msvc.zip` |
 
 Check the download against `sha256.sum` from the same release:
 
@@ -30,7 +28,7 @@ Check the download against `sha256.sum` from the same release:
 sha256sum --check --ignore-missing sha256.sum
 ```
 
-Use `shasum -a 256 --check` on macOS and `Get-FileHash` on Windows.
+Use `shasum -a 256 --check` on macOS.
 
 ## Install
 
@@ -38,10 +36,10 @@ Unpack the archive and keep its files together. Put the folder on your `PATH`.
 
 | In the archive | What it is |
 |---|---|
-| `latai` (`latai.exe`) | the command line |
-| `liblatai.so`, `liblatai.dylib`, `latai.dll` | the C library |
+| `latai` | the command line |
+| `liblatai.so` or `liblatai.dylib` | the C library |
 | `include/` | `latai.h` and `latai_errors.h` |
-| `lib/latai/` (on Windows: DLLs beside `latai.exe`) | the llama.cpp libraries |
+| `lib/latai/` | the llama.cpp libraries |
 | `NOTICE`, `THIRD_PARTY_LICENSES`, `sbom.cdx.json` | third-party licences and the component list |
 
 On macOS, remove the download quarantine once, because the files are not signed:
@@ -97,8 +95,7 @@ every command.
 
 - **C:** `liblatai` exports one function, `latai_get_api`, which returns the table of calls
   declared in `include/latai.h`.
-- **HTTP:** `latai serve` listens on a local Unix socket, never on a TCP port. It is not available
-  on Windows.
+- **HTTP:** `latai serve` listens on a local Unix socket, never on a TCP port.
 
 ## Licences
 
